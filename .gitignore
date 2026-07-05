@@ -1,0 +1,23 @@
+# ── Dependencies ─────────────────────────────────────────────────────────────
+node_modules/
+package-lock.json
+
+# ── Secrets — NEVER commit API keys or env (technology.md §13) ────────────────
+.env
+.env.*
+!.env.example
+*.key
+*.secret
+
+# ── Pipeline data artifacts ──────────────────────────────────────────────────
+# These are DURABLE (raw snapshots, immutable Dataset Versions) or REBUILDABLE
+# (staging). Per technology.md T2/§9, durable data lives in object storage (R2)
+# with an off-Cloudflare backup — NOT in Git. Everything here regenerates from
+# `npm run pipeline`. Git holds code + Markdown docs, not the data lake.
+data/raw/
+data/staging/
+data/datasets/
+
+# ── OS / editor noise ────────────────────────────────────────────────────────
+.DS_Store
+*.log

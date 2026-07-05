@@ -1,0 +1,25 @@
+{
+  "name": "water-security-atlas-pipeline",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Water Security Atlas — canonical ingestion platform. One engine (Stages 0-3), many datasets: IMD rainfall × district (B01), CWC reservoir storage × reservoir (B02). Data Engineer.",
+  "scripts": {
+    "pipeline": "tsx pipeline/src/run.ts",
+    "pipeline:rainfall": "tsx pipeline/src/run.ts rainfall",
+    "pipeline:reservoir": "tsx pipeline/src/run.ts reservoir",
+    "query": "tsx pipeline/src/stages/demo-query.ts",
+    "verify": "tsx pipeline/src/verify-determinism.ts",
+    "verify:rainfall": "tsx pipeline/src/verify-determinism.ts rainfall",
+    "verify:reservoir": "tsx pipeline/src/verify-determinism.ts reservoir",
+    "typecheck": "tsc -p pipeline/tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "^1.5.4-r.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "tsx": "^4.23.0",
+    "typescript": "^6.0.3"
+  }
+}
