@@ -1,0 +1,337 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "observatory": "water-security-atlas",
+    "title": "Water Security Atlas — Observatory API",
+    "source_artifact": "district-availability snapshot set (B04 District Snapshots)",
+    "source_artifact_id": "snap1-094619ca795e",
+    "source_content_fingerprint": "094619ca795e35325fa45db3734a248e6d2c962e122cf082b61121ac18669fe2",
+    "vintage": "2026-07-10T10:35:24.907Z",
+    "publication": {
+      "is_publishable": false,
+      "block_reason": "Inherited from the input Dataset Versions (INV-8): DR-0003 unsigned; per-resource GODL labels unconfirmed. These snapshots build & reconcile only — they do not publish.",
+      "note": "PROVISIONAL — produced ahead of the Design Brief (Phase 4). The reader-facing field shape is subject to that Brief; the facts and their provenance are not."
+    },
+    "dataset_versions": [
+      {
+        "role": "rainfall",
+        "name": "district-rainfall",
+        "version_id": "v1-f64b25f21278",
+        "content_fingerprint": "f64b25f21278d3c4a316f79ae9611954ba6825bbc5f73fe291f900fc87a0ca8f"
+      },
+      {
+        "role": "reservoir",
+        "name": "reservoir-storage",
+        "version_id": "v1-c67135dcdeaf",
+        "content_fingerprint": "c67135dcdeaf73df2d840f2a1e22f953d098744add4c2629eb6be3242d38891e"
+      },
+      {
+        "role": "integration",
+        "name": "rainfall-x-reservoir-availability",
+        "version_id": "ix1-3bcaf6179a93",
+        "content_fingerprint": "3bcaf6179a93edff3673f52db7f3b2d80b0b6fc339fb3b1ff0cfd6a6488074cd"
+      }
+    ],
+    "version_stamps": {
+      "canon_version": "2026-07-04",
+      "data_model_version": "data-model.md@proposed-2026-07-04",
+      "stack_version": "technology.md@proposed-2026-07-04 (node25 + @duckdb/node-api 1.5.4)",
+      "builder_methodology_version": "wsa-snapshot-v0.1.0-availability-wy2010",
+      "snapshot_schema": "wsa-district-snapshot/v1 (PROVISIONAL — pre Design Brief)"
+    }
+  },
+  "title": "Water Security Atlas — Observatory API",
+  "description": "Read-only publication API for the Water Security Atlas. Every response is an existing immutable Publication Artifact (a B04 District Snapshot or the set manifest) or a declared subtree of one; the API computes nothing at runtime.",
+  "contract": {
+    "api_version": "v1",
+    "versioning": "The contract (response grammar) version is the /v1 path prefix. The DATA version is the snapshot-set id, carried on X-WSA-Snapshot-Set and in meta.source_artifact_id.",
+    "publication": {
+      "is_publishable": false,
+      "block_reason": "Inherited from the input Dataset Versions (INV-8): DR-0003 unsigned; per-resource GODL labels unconfirmed. These snapshots build & reconcile only — they do not publish.",
+      "note": "PROVISIONAL — produced ahead of the Design Brief (Phase 4). The reader-facing field shape is subject to that Brief; the facts and their provenance are not."
+    }
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/",
+      "title": "API index",
+      "description": "Endpoint discovery, pinned Dataset Versions, and documentation links.",
+      "strategy": "index"
+    },
+    {
+      "method": "GET",
+      "path": "/v1",
+      "title": "API index (v1)",
+      "description": "Same discovery document, scoped to the v1 contract.",
+      "strategy": "index"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/health",
+      "title": "Health",
+      "description": "Liveness + the loaded artifact set, its fingerprint, publication status, and version stamps.",
+      "strategy": "health"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/snapshot-set",
+      "title": "Snapshot set manifest",
+      "description": "The immutable publication-artifact set: pinned inputs, districts, publication block, versions — served verbatim.",
+      "strategy": "artifact",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/snapshot-set-manifest.json"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/datasets",
+      "title": "Datasets",
+      "description": "The pinned, immutable Dataset/integration Versions the artifacts are a pure function of (from the set manifest).",
+      "strategy": "artifact-view",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/snapshot-set-manifest.json",
+        "pointer": "/inputs"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts",
+      "title": "Districts",
+      "description": "The district index (place_id, name) from the set manifest.",
+      "strategy": "artifact-view",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/snapshot-set-manifest.json",
+        "pointer": "/districts"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/sources",
+      "title": "Sources",
+      "description": "The deduplicated Source Register references cited by the current artifacts (canonical home: docs/source-register.md).",
+      "strategy": "index"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/methodology",
+      "title": "Methodology",
+      "description": "The methodologies the figures were derived under, and the documents that define them.",
+      "strategy": "index"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/search",
+      "title": "Search",
+      "description": "Substring search over a prebuilt index of districts, indicators, datasets, and sources. Use ?q=.",
+      "strategy": "search"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-nagpur",
+      "title": "District — Nagpur",
+      "description": "The complete District Snapshot, served verbatim (identity, dimensions, indicators, regional context, provenance, gaps).",
+      "strategy": "artifact",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-nagpur.json"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-nagpur/rainfall",
+      "title": "Rainfall — Nagpur",
+      "description": "District-resolved rainfall indicator(s): series, observations, coverage, crosswalk, provenance (estimated, M7).",
+      "strategy": "artifact-view",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-nagpur.json",
+        "pointer": "/indicators"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-nagpur/reservoirs",
+      "title": "Reservoirs (regional) — Nagpur",
+      "description": "STATE-scale reservoir context — attributed_to_district:false. Reservoirs are NOT a fact about this district (INV-6).",
+      "strategy": "artifact-view",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-nagpur.json",
+        "pointer": "/regional_context"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-nagpur/availability",
+      "title": "Availability — Nagpur",
+      "description": "The availability dimension status; district-resolved via rainfall, with reservoirs as regional context.",
+      "strategy": "artifact-view",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-nagpur.json",
+        "pointer": "/dimension_coverage/0"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-nashik",
+      "title": "District — Nashik",
+      "description": "The complete District Snapshot, served verbatim (identity, dimensions, indicators, regional context, provenance, gaps).",
+      "strategy": "artifact",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-nashik.json"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-nashik/rainfall",
+      "title": "Rainfall — Nashik",
+      "description": "District-resolved rainfall indicator(s): series, observations, coverage, crosswalk, provenance (estimated, M7).",
+      "strategy": "artifact-view",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-nashik.json",
+        "pointer": "/indicators"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-nashik/reservoirs",
+      "title": "Reservoirs (regional) — Nashik",
+      "description": "STATE-scale reservoir context — attributed_to_district:false. Reservoirs are NOT a fact about this district (INV-6).",
+      "strategy": "artifact-view",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-nashik.json",
+        "pointer": "/regional_context"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-nashik/availability",
+      "title": "Availability — Nashik",
+      "description": "The availability dimension status; district-resolved via rainfall, with reservoirs as regional context.",
+      "strategy": "artifact-view",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-nashik.json",
+        "pointer": "/dimension_coverage/0"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-pune",
+      "title": "District — Pune",
+      "description": "The complete District Snapshot, served verbatim (identity, dimensions, indicators, regional context, provenance, gaps).",
+      "strategy": "artifact",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-pune.json"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-pune/rainfall",
+      "title": "Rainfall — Pune",
+      "description": "District-resolved rainfall indicator(s): series, observations, coverage, crosswalk, provenance (estimated, M7).",
+      "strategy": "artifact-view",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-pune.json",
+        "pointer": "/indicators"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-pune/reservoirs",
+      "title": "Reservoirs (regional) — Pune",
+      "description": "STATE-scale reservoir context — attributed_to_district:false. Reservoirs are NOT a fact about this district (INV-6).",
+      "strategy": "artifact-view",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-pune.json",
+        "pointer": "/regional_context"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/districts/in-mh-pune/availability",
+      "title": "Availability — Pune",
+      "description": "The availability dimension status; district-resolved via rainfall, with reservoirs as regional context.",
+      "strategy": "artifact-view",
+      "serves": {
+        "artifact": "snapshots/district-availability/snap1-094619ca795e/in-mh-pune.json",
+        "pointer": "/dimension_coverage/0"
+      }
+    }
+  ],
+  "districts": [
+    {
+      "place_id": "in-mh-nagpur",
+      "name": "Nagpur",
+      "state": "Maharashtra",
+      "links": {
+        "self": "/v1/districts/in-mh-nagpur",
+        "availability": "/v1/districts/in-mh-nagpur/availability",
+        "rainfall": "/v1/districts/in-mh-nagpur/rainfall",
+        "reservoirs": "/v1/districts/in-mh-nagpur/reservoirs"
+      }
+    },
+    {
+      "place_id": "in-mh-nashik",
+      "name": "Nashik",
+      "state": "Maharashtra",
+      "links": {
+        "self": "/v1/districts/in-mh-nashik",
+        "availability": "/v1/districts/in-mh-nashik/availability",
+        "rainfall": "/v1/districts/in-mh-nashik/rainfall",
+        "reservoirs": "/v1/districts/in-mh-nashik/reservoirs"
+      }
+    },
+    {
+      "place_id": "in-mh-pune",
+      "name": "Pune",
+      "state": "Maharashtra",
+      "links": {
+        "self": "/v1/districts/in-mh-pune",
+        "availability": "/v1/districts/in-mh-pune/availability",
+        "rainfall": "/v1/districts/in-mh-pune/rainfall",
+        "reservoirs": "/v1/districts/in-mh-pune/reservoirs"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "role": "rainfall",
+      "name": "district-rainfall",
+      "version_id": "v1-f64b25f21278",
+      "content_fingerprint": "f64b25f21278d3c4a316f79ae9611954ba6825bbc5f73fe291f900fc87a0ca8f"
+    },
+    {
+      "role": "reservoir",
+      "name": "reservoir-storage",
+      "version_id": "v1-c67135dcdeaf",
+      "content_fingerprint": "c67135dcdeaf73df2d840f2a1e22f953d098744add4c2629eb6be3242d38891e"
+    },
+    {
+      "role": "integration",
+      "name": "rainfall-x-reservoir-availability",
+      "version_id": "ix1-3bcaf6179a93",
+      "content_fingerprint": "3bcaf6179a93edff3673f52db7f3b2d80b0b6fc339fb3b1ff0cfd6a6488074cd"
+    }
+  ],
+  "documentation": [
+    {
+      "title": "API architecture & report",
+      "path": "docs/api-architecture.md"
+    },
+    {
+      "title": "Snapshot strategy (the artifacts served)",
+      "path": "docs/snapshot-strategy.md"
+    },
+    {
+      "title": "Source Register (canonical)",
+      "path": "docs/source-register.md"
+    },
+    {
+      "title": "Methodology",
+      "path": "docs/methodology.md"
+    },
+    {
+      "title": "Decision record — Observatory API",
+      "path": "decisions/0005-observatory-api.md"
+    }
+  ],
+  "provenance_note": "Every figure traces to its Source in one action: an observation’s provenance_id + its series.provenance.citation_text name the primary agency (IMD/CWC) at its vintage; the observation_id + dataset_version_id resolve inside that Dataset Version’s observation.parquet / provenance.parquet back to the byte-exact raw snapshot. Provenance terminates at the primary agency, never at the data.gov.in access route (WSA-S-22)."
+}

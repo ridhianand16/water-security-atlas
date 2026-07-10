@@ -9,10 +9,19 @@
     "pipeline:rainfall": "tsx pipeline/src/run.ts rainfall",
     "pipeline:reservoir": "tsx pipeline/src/run.ts reservoir",
     "query": "tsx pipeline/src/stages/demo-query.ts",
+    "integrate": "tsx pipeline/src/integration/run.ts",
+    "integrate:query": "tsx pipeline/src/integration/demo.ts",
+    "snapshot": "tsx pipeline/src/snapshot/run.ts",
+    "snapshot:query": "tsx pipeline/src/snapshot/demo.ts",
+    "api:build": "tsx api/build.ts",
+    "api:serve": "tsx api/serve.ts",
+    "api": "tsx api/serve.ts",
+    "api:demo": "tsx api/demo.ts",
     "verify": "tsx pipeline/src/verify-determinism.ts",
     "verify:rainfall": "tsx pipeline/src/verify-determinism.ts rainfall",
     "verify:reservoir": "tsx pipeline/src/verify-determinism.ts reservoir",
-    "typecheck": "tsc -p pipeline/tsconfig.json --noEmit"
+    "typecheck": "tsc -p pipeline/tsconfig.json --noEmit",
+    "typecheck:api": "tsc -p api/tsconfig.json --noEmit"
   },
   "dependencies": {
     "@duckdb/node-api": "^1.5.4-r.1"

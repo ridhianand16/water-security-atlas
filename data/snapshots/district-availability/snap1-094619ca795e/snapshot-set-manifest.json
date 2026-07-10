@@ -1,0 +1,74 @@
+{
+  "snapshot_set": "district-availability",
+  "snapshot_set_id": "snap1-094619ca795e",
+  "snapshot_schema": "wsa-district-snapshot/v1 (PROVISIONAL — pre Design Brief)",
+  "content_fingerprint": "094619ca795e35325fa45db3734a248e6d2c962e122cf082b61121ac18669fe2",
+  "build_timestamp": "2026-07-10T10:35:24.907Z",
+  "builder_methodology_version": "wsa-snapshot-v0.1.0-availability-wy2010",
+  "canon_version": "2026-07-04",
+  "data_model_version": "data-model.md@proposed-2026-07-04",
+  "stack_version": "technology.md@proposed-2026-07-04 (node25 + @duckdb/node-api 1.5.4)",
+  "inputs": [
+    {
+      "role": "rainfall",
+      "kind": "dataset-version",
+      "name": "district-rainfall",
+      "version_id": "v1-f64b25f21278",
+      "content_fingerprint": "f64b25f21278d3c4a316f79ae9611954ba6825bbc5f73fe291f900fc87a0ca8f",
+      "vintage_retrieved_at": "2026-07-04T18:07:45.952Z",
+      "source_register_ids": [
+        "WSA-S-04"
+      ],
+      "is_publishable": false,
+      "district_resolved": true
+    },
+    {
+      "role": "reservoir",
+      "kind": "dataset-version",
+      "name": "reservoir-storage",
+      "version_id": "v1-c67135dcdeaf",
+      "content_fingerprint": "c67135dcdeaf73df2d840f2a1e22f953d098744add4c2629eb6be3242d38891e",
+      "vintage_retrieved_at": "2026-07-05T02:34:36.157Z",
+      "source_register_ids": [
+        "WSA-S-10"
+      ],
+      "is_publishable": false,
+      "district_resolved": false
+    },
+    {
+      "role": "integration",
+      "kind": "integration-version",
+      "name": "rainfall-x-reservoir-availability",
+      "version_id": "ix1-3bcaf6179a93",
+      "content_fingerprint": "3bcaf6179a93edff3673f52db7f3b2d80b0b6fc339fb3b1ff0cfd6a6488074cd",
+      "vintage_retrieved_at": null,
+      "source_register_ids": [
+        "WSA-S-04",
+        "WSA-S-05",
+        "WSA-S-10"
+      ],
+      "is_publishable": false,
+      "district_resolved": false
+    }
+  ],
+  "districts": [
+    {
+      "place_id": "in-mh-nagpur",
+      "name": "Nagpur",
+      "file": "in-mh-nagpur.json"
+    },
+    {
+      "place_id": "in-mh-nashik",
+      "name": "Nashik",
+      "file": "in-mh-nashik.json"
+    },
+    {
+      "place_id": "in-mh-pune",
+      "name": "Pune",
+      "file": "in-mh-pune.json"
+    }
+  ],
+  "is_publishable": false,
+  "publication_block_reason": "Inherited from the input Dataset Versions (INV-8): DR-0003 unsigned; per-resource GODL labels unconfirmed. These snapshots build & reconcile only — they do not publish.",
+  "schema_status": "PROVISIONAL — produced ahead of the Design Brief (Phase 4). The reader-facing field shape is subject to that Brief; the facts and their provenance are not."
+}

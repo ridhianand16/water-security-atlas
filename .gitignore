@@ -17,6 +17,9 @@ package-lock.json
 data/raw/
 data/staging/
 data/datasets/
+data/integrations/
+data/snapshots/       # reader artifacts (build-pipeline.md A8) — regenerate from `npm run snapshot`
+data/api/             # compiled API route manifest + index artifacts — regenerate from `npm run api:build`
 
 # ── OS / editor noise ────────────────────────────────────────────────────────
 .DS_Store

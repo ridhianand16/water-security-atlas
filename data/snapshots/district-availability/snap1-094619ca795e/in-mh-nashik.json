@@ -1,0 +1,2814 @@
+{
+  "snapshot_schema": "wsa-district-snapshot/v1 (PROVISIONAL — pre Design Brief)",
+  "snapshot_id": "snap_a729fd56b346f145",
+  "generated_at": "2026-07-10T10:35:24.907Z",
+  "builder_methodology_version": "wsa-snapshot-v0.1.0-availability-wy2010",
+  "canon_version": "2026-07-04",
+  "data_model_version": "data-model.md@proposed-2026-07-04",
+  "stack_version": "technology.md@proposed-2026-07-04 (node25 + @duckdb/node-api 1.5.4)",
+  "publication": {
+    "is_publishable": false,
+    "block_reason": "Inherited from the input Dataset Versions (INV-8): DR-0003 unsigned; per-resource GODL license labels unconfirmed. This snapshot is a build/reconcile artifact — it does not publish.",
+    "note": "A District Snapshot is publishable only if every input Dataset Version is (M4/INV-8). Both inputs are blocked today, so the snapshot is not for publication and is clearly marked PROVISIONAL."
+  },
+  "district": {
+    "place_id": "in-mh-nashik",
+    "level": "admin-2",
+    "name": "Nashik",
+    "state": "Maharashtra",
+    "admin_system": "imd-gridmodel-district-names",
+    "boundary_vintage": "UNDECLARED-spine",
+    "has_geometry": false,
+    "geometry_status": "DEFERRED — spine undeclared; Survey of India (WSA-S-03) is the candidate",
+    "identity_caveat": "Provisional place_id: this district is identified by its IMD GRID MODEL name string, not an LGD/Census code. The IMD-name ↔ LGD ↔ Census crosswalk is a deferred GIS deliverable (Source Register §11E).",
+    "harm_floor_note": "District is the finest granularity cleared for this Availability slice (Principle 10 harm floor). No sub-district figure is emitted; a sub-district claim would require a separate harm review."
+  },
+  "question": "Is Nashik district’s water secure — is there enough, is it safe, does it reach people reliably — and how would we know? (Charter anchor, scoped to this district.)",
+  "answers_scope": "This snapshot answers only the AVAILABILITY dimension, and within it only the rainfall input (district-resolved) plus regional reservoir context (state scale). Access, quality, reliability, and resilience-governance are not yet ingested — stated as absent, not hidden (Charter Decision Principle 9).",
+  "dimension_coverage": [
+    {
+      "dimension": "availability",
+      "status": "district-resolved",
+      "detail": "Rainfall — the availability INPUT — is district-resolved as estimated monthly (coverage-flagged) and daily depth. Reservoir storage — the availability STATE — exists only at the STATE scale (see regional_context): the reservoir→district crosswalk is deferred (DR-0003), so it is not attributed to this district.",
+      "indicators": [
+        "rainfall-depth"
+      ]
+    },
+    {
+      "dimension": "access",
+      "status": "absent",
+      "detail": "No access/service dataset ingested yet (e.g. tap functionality / JJM). \"Is the water reaching people safely and reliably?\" cannot be answered for this district at trustworthy quality today — an honest \"not yet known\" (Charter DP9), not a hidden gap.",
+      "indicators": []
+    },
+    {
+      "dimension": "quality",
+      "status": "absent",
+      "detail": "No water-quality dataset ingested yet. Whether the water is safe cannot yet be answered for this district.",
+      "indicators": []
+    },
+    {
+      "dimension": "reliability",
+      "status": "absent",
+      "detail": "No reliability/continuity dataset ingested yet.",
+      "indicators": []
+    },
+    {
+      "dimension": "resilience-governance",
+      "status": "absent",
+      "detail": "No resilience/governance dataset ingested yet.",
+      "indicators": []
+    }
+  ],
+  "indicators": [
+    {
+      "indicator_id": "rainfall-depth",
+      "name": "Rainfall depth",
+      "definition": "Total liquid-equivalent precipitation depth accumulated over a reference period for a place.",
+      "canonical_unit": "mm",
+      "uncertainty_semantics": "measured at a gauge/grid cell; estimated when spatially reallocated onto an administrative unit via a value-reallocating crosswalk (data-model.md M7).",
+      "definition_version": "v1",
+      "dataset": "district-rainfall",
+      "dataset_version_id": "v1-f64b25f21278",
+      "crosswalk": {
+        "crosswalk_id": "xwalk_4f59ea859df47bad",
+        "from_system": "imd-0.25deg-grid",
+        "to_system": "india-district (admin-2)",
+        "method": "areal average of grid cells within the district (IMD GRID MODEL)",
+        "reallocates_values": true,
+        "class_effect": "measured -> estimated (data-model.md M7)",
+        "performed_by": "UPSTREAM (IMD GRID MODEL). This pipeline ingests the district areal average and records the reclass; it performs no in-pipeline grid→district join (no district geometry yet — spine undeclared).",
+        "boundary_vintage": "UNDECLARED-spine (district geometry deferred)",
+        "error_note": "Areal-average error not quantified by the source. District polygon vintage undeclared; INV-6 not violated because no in-pipeline cross-vintage spatial join is performed (the reallocation is upstream)."
+      },
+      "series": [
+        {
+          "grain": "monthly",
+          "variable_name": "rainfall_depth_monthly",
+          "reference_period_type": "month",
+          "uncertainty_class": "estimated",
+          "uncertainty_basis": "district areal average of a gridded measurement (IMD GRID MODEL) — value-reallocating crosswalk, M7; monthly = sum over OBSERVED days (coverage-flagged, incomplete not extrapolated)",
+          "provenance": {
+            "methodology_version": "wsa-methodology-v0.1.0-slice1",
+            "crosswalk_id": "xwalk_4f59ea859df47bad",
+            "source_register_ids": [
+              "WSA-S-04",
+              "WSA-S-05"
+            ],
+            "access_route_register_id": "WSA-S-22",
+            "source_origin": "India Meteorological Department (IMD) — district-wise daily rainfall from the IMD GRID MODEL (0.25° gridded product areally-averaged to districts; Pai et al., 2014)",
+            "raw_snapshot_hashes": [
+              "5212d5991a79d77fe4f49a2a328293f5a108ed799545feedb33b0f61c8a43f4b"
+            ],
+            "citation_text": "India Meteorological Department (IMD) — district rainfall from the IMD GRID MODEL (0.25° Long Period Daily Gridded Rainfall; Pai et al., 2014). Accessed via data.gov.in (GODL-India), resource WSA-S-04; raw snapshot 5212d5991a79 (vintage recorded on the Dataset Version manifest). Uncertainty: ESTIMATED (district areal average, data-model.md M7). PROVISIONAL — NOT FOR PUBLICATION (DR-0003 unsigned; GODL label unconfirmed).",
+            "dataset_version_id": "v1-f64b25f21278",
+            "dataset_content_fingerprint": "f64b25f21278d3c4a316f79ae9611954ba6825bbc5f73fe291f900fc87a0ca8f"
+          },
+          "observation_count": 7,
+          "coverage_summary": {
+            "observed_periods": 7,
+            "complete_periods": 3,
+            "mean_coverage_fraction": 0.686571,
+            "period_span": {
+              "start": "2010-07-01",
+              "end": "2011-05-31"
+            }
+          },
+          "observations": [
+            {
+              "observation_id": "obs_c17a8cdb0b072fd1929d607e",
+              "reference_period": {
+                "type": "month",
+                "start": "2010-07-01",
+                "end": "2010-07-31",
+                "calendar": "gregorian-month",
+                "water_year": 2010
+              },
+              "value": 6.242479,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "sum of daily district areal-averages over 4/31 observed days",
+              "coverage": {
+                "days": 4,
+                "days_possible": 31,
+                "fraction": 0.129,
+                "is_complete": false
+              },
+              "provenance_id": "prov_c9b2dcffc2e6ae4c"
+            },
+            {
+              "observation_id": "obs_b5bc53767a8e5ebc79f0fc55",
+              "reference_period": {
+                "type": "month",
+                "start": "2010-08-01",
+                "end": "2010-08-31",
+                "calendar": "gregorian-month",
+                "water_year": 2010
+              },
+              "value": 150.061905,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "sum of daily district areal-averages over 26/31 observed days",
+              "coverage": {
+                "days": 26,
+                "days_possible": 31,
+                "fraction": 0.839,
+                "is_complete": false
+              },
+              "provenance_id": "prov_232a600db916eff4"
+            },
+            {
+              "observation_id": "obs_1f4c2dd8e660d3183b22ee5a",
+              "reference_period": {
+                "type": "month",
+                "start": "2010-09-01",
+                "end": "2010-09-30",
+                "calendar": "gregorian-month",
+                "water_year": 2010
+              },
+              "value": 218.352744,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "sum of daily district areal-averages over 30/30 observed days",
+              "coverage": {
+                "days": 30,
+                "days_possible": 30,
+                "fraction": 1,
+                "is_complete": true
+              },
+              "provenance_id": "prov_624409d81c0d2188"
+            },
+            {
+              "observation_id": "obs_c14bf45f25d2e99b032a3e0d",
+              "reference_period": {
+                "type": "month",
+                "start": "2010-10-01",
+                "end": "2010-10-31",
+                "calendar": "gregorian-month",
+                "water_year": 2010
+              },
+              "value": 247.571621,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "sum of daily district areal-averages over 31/31 observed days",
+              "coverage": {
+                "days": 31,
+                "days_possible": 31,
+                "fraction": 1,
+                "is_complete": true
+              },
+              "provenance_id": "prov_3087c8331b90d950"
+            },
+            {
+              "observation_id": "obs_715150f51abf4aff80e00b4a",
+              "reference_period": {
+                "type": "month",
+                "start": "2010-11-01",
+                "end": "2010-11-30",
+                "calendar": "gregorian-month",
+                "water_year": 2010
+              },
+              "value": 182.182889,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "sum of daily district areal-averages over 30/30 observed days",
+              "coverage": {
+                "days": 30,
+                "days_possible": 30,
+                "fraction": 1,
+                "is_complete": true
+              },
+              "provenance_id": "prov_fb8e096b010dc61c"
+            },
+            {
+              "observation_id": "obs_6626fa66ceab350764b2a0aa",
+              "reference_period": {
+                "type": "month",
+                "start": "2010-12-01",
+                "end": "2010-12-31",
+                "calendar": "gregorian-month",
+                "water_year": 2010
+              },
+              "value": 92.126764,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "sum of daily district areal-averages over 25/31 observed days",
+              "coverage": {
+                "days": 25,
+                "days_possible": 31,
+                "fraction": 0.806,
+                "is_complete": false
+              },
+              "provenance_id": "prov_6526bfdde1a5ce7f"
+            },
+            {
+              "observation_id": "obs_73dab1e99fb79d62ffb85b1c",
+              "reference_period": {
+                "type": "month",
+                "start": "2011-05-01",
+                "end": "2011-05-31",
+                "calendar": "gregorian-month",
+                "water_year": 2010
+              },
+              "value": 0.387506,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "sum of daily district areal-averages over 1/31 observed days",
+              "coverage": {
+                "days": 1,
+                "days_possible": 31,
+                "fraction": 0.032,
+                "is_complete": false
+              },
+              "provenance_id": "prov_ced2951df40f2073"
+            }
+          ]
+        },
+        {
+          "grain": "daily",
+          "variable_name": "rainfall_depth_daily",
+          "reference_period_type": "day",
+          "uncertainty_class": "estimated",
+          "uncertainty_basis": "district areal average of a gridded measurement (IMD GRID MODEL) — value-reallocating crosswalk, M7",
+          "provenance": {
+            "methodology_version": "wsa-methodology-v0.1.0-slice1",
+            "crosswalk_id": "xwalk_4f59ea859df47bad",
+            "source_register_ids": [
+              "WSA-S-04",
+              "WSA-S-05"
+            ],
+            "access_route_register_id": "WSA-S-22",
+            "source_origin": "India Meteorological Department (IMD) — district-wise daily rainfall from the IMD GRID MODEL (0.25° gridded product areally-averaged to districts; Pai et al., 2014)",
+            "raw_snapshot_hashes": [
+              "5212d5991a79d77fe4f49a2a328293f5a108ed799545feedb33b0f61c8a43f4b"
+            ],
+            "citation_text": "India Meteorological Department (IMD) — district rainfall from the IMD GRID MODEL (0.25° Long Period Daily Gridded Rainfall; Pai et al., 2014). Accessed via data.gov.in (GODL-India), resource WSA-S-04; raw snapshot 5212d5991a79 (vintage recorded on the Dataset Version manifest). Uncertainty: ESTIMATED (district areal average, data-model.md M7). PROVISIONAL — NOT FOR PUBLICATION (DR-0003 unsigned; GODL label unconfirmed).",
+            "dataset_version_id": "v1-f64b25f21278",
+            "dataset_content_fingerprint": "f64b25f21278d3c4a316f79ae9611954ba6825bbc5f73fe291f900fc87a0ca8f"
+          },
+          "observation_count": 147,
+          "coverage_summary": {
+            "observed_periods": 147,
+            "complete_periods": 147,
+            "mean_coverage_fraction": null,
+            "period_span": {
+              "start": "2010-07-04",
+              "end": "2011-05-05"
+            }
+          },
+          "observations": [
+            {
+              "observation_id": "obs_e33066820b6bd72f5318910e",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-07-04",
+                "end": "2010-07-04",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.000583,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_4447581620d3b264"
+            },
+            {
+              "observation_id": "obs_bc4d125ac1672885fc1d8458",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-07-06",
+                "end": "2010-07-06",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.587631,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_62d92b2a4879c183"
+            },
+            {
+              "observation_id": "obs_64439bd8827e282e4d6cbd42",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-07-07",
+                "end": "2010-07-07",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.394131,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_5a0b7d9715d65e84"
+            },
+            {
+              "observation_id": "obs_208a73008bc374fbc868dcef",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-07-08",
+                "end": "2010-07-08",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 5.260135,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_5866965442663e57"
+            },
+            {
+              "observation_id": "obs_4de36c6b3d28980a7b4a32f8",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-06",
+                "end": "2010-08-06",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 9.020314,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_10a4651b2962f4d4"
+            },
+            {
+              "observation_id": "obs_99ff6211747b99b003b852c2",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-07",
+                "end": "2010-08-07",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.849841,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_c10ae3d4178a197d"
+            },
+            {
+              "observation_id": "obs_7e8abd3d26ea12d4e9a8c085",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-08",
+                "end": "2010-08-08",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.055099,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_eed6ffa7d3fa720a"
+            },
+            {
+              "observation_id": "obs_36723c402b2946befc000151",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-09",
+                "end": "2010-08-09",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.440396,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_a0418044d717dbad"
+            },
+            {
+              "observation_id": "obs_1616dd141e9609c02d980a9d",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-10",
+                "end": "2010-08-10",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.019315,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_68767a46dff139ea"
+            },
+            {
+              "observation_id": "obs_5dbadd669895e7530223fd7b",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-11",
+                "end": "2010-08-11",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.231417,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_0ce7efd126e00afd"
+            },
+            {
+              "observation_id": "obs_5bf7656e07d80240a63e23ce",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-12",
+                "end": "2010-08-12",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.3382,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_2c1303b197b201ff"
+            },
+            {
+              "observation_id": "obs_b852e0446fbc331b7ab01b43",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-13",
+                "end": "2010-08-13",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.000481,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_245bee8a6009fe0e"
+            },
+            {
+              "observation_id": "obs_4a2c10e6a2f577abffe52475",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-14",
+                "end": "2010-08-14",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.773134,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_52fbfa69fcd3a371"
+            },
+            {
+              "observation_id": "obs_492806f383177392de07f535",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-15",
+                "end": "2010-08-15",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 5.542322,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_9743173255117c0f"
+            },
+            {
+              "observation_id": "obs_f2e97711a78f235d7b496dbd",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-16",
+                "end": "2010-08-16",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 9.195457,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_2570c6125e4007e8"
+            },
+            {
+              "observation_id": "obs_dc566e2967ae504738d4c956",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-17",
+                "end": "2010-08-17",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.738544,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_7541c1fb4cb96583"
+            },
+            {
+              "observation_id": "obs_6ae121e1db72ba43979b00ba",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-18",
+                "end": "2010-08-18",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 9.490291,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_831eec88bed8e264"
+            },
+            {
+              "observation_id": "obs_8564576b411a6f602d1bfc86",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-19",
+                "end": "2010-08-19",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.238779,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_fd41b4e89df533d7"
+            },
+            {
+              "observation_id": "obs_61d56cb9c144102c85e3e12c",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-20",
+                "end": "2010-08-20",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 25.009726,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_a3c3d26573f7cd10"
+            },
+            {
+              "observation_id": "obs_68dc0169f237ee6875525eba",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-21",
+                "end": "2010-08-21",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 44.002842,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_e158f2e7c5f9f7b4"
+            },
+            {
+              "observation_id": "obs_a3f4a595161e0fea43e23b19",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-22",
+                "end": "2010-08-22",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 7.895371,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_cd83f0a01077aacd"
+            },
+            {
+              "observation_id": "obs_2b3e134e0a72ec7bb74c1222",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-23",
+                "end": "2010-08-23",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.846018,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_8a768966f5ffa916"
+            },
+            {
+              "observation_id": "obs_5153a0860a20034aa57cd0c4",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-24",
+                "end": "2010-08-24",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 4.989447,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_22ec44b3ecc3e617"
+            },
+            {
+              "observation_id": "obs_eb4593eacbaf3137eb48c0ab",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-25",
+                "end": "2010-08-25",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.004557,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_7e23e8bf1953d95b"
+            },
+            {
+              "observation_id": "obs_3de7d566ad0720207e61158b",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-26",
+                "end": "2010-08-26",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.081591,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_9d45c45d4ec5001c"
+            },
+            {
+              "observation_id": "obs_e37a34e3417d498d00b7bfb3",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-27",
+                "end": "2010-08-27",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.355721,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_5d7f8cd6ab348885"
+            },
+            {
+              "observation_id": "obs_46616e0beaa98e0130436730",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-28",
+                "end": "2010-08-28",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.665473,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_ff2a29348e11e549"
+            },
+            {
+              "observation_id": "obs_70b167904021341117edbb03",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-29",
+                "end": "2010-08-29",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.073605,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_6bd9608752a053fc"
+            },
+            {
+              "observation_id": "obs_9b3bcf3e3ca1a5726dfaa601",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-30",
+                "end": "2010-08-30",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 5.048063,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_04d3eb5c29088579"
+            },
+            {
+              "observation_id": "obs_5d3c737a85290970211af2db",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-08-31",
+                "end": "2010-08-31",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.155899,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_b766505105ed9874"
+            },
+            {
+              "observation_id": "obs_4b8b55ae064265933e01aac3",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-01",
+                "end": "2010-09-01",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 12.967008,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_cc981f621b84cf6d"
+            },
+            {
+              "observation_id": "obs_0b2316a99db403cf42e8bd96",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-02",
+                "end": "2010-09-02",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.560066,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_caf468ad37b04cad"
+            },
+            {
+              "observation_id": "obs_4ef94673a9dc515ecc83bb6b",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-03",
+                "end": "2010-09-03",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.874259,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_bc3088ee66c2d19c"
+            },
+            {
+              "observation_id": "obs_b0dfa2d7c73d93f12feefad7",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-04",
+                "end": "2010-09-04",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.967731,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_8fbd2dd8308c7d0e"
+            },
+            {
+              "observation_id": "obs_01b611dad5e829438c169892",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-05",
+                "end": "2010-09-05",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 10.309741,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_081df5401e178b56"
+            },
+            {
+              "observation_id": "obs_23eac61d9344a29991024530",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-06",
+                "end": "2010-09-06",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 12.333962,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_2ca568b7efaae839"
+            },
+            {
+              "observation_id": "obs_a631046212865f5b3c296c57",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-07",
+                "end": "2010-09-07",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.069135,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_631f85773e391dd7"
+            },
+            {
+              "observation_id": "obs_54c22d6342ecaa55cba22426",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-08",
+                "end": "2010-09-08",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.288643,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_8d69b8fb28af748f"
+            },
+            {
+              "observation_id": "obs_49738fc6ce41d2ef282d49a8",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-09",
+                "end": "2010-09-09",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.656052,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_4ea08601b1ee01e6"
+            },
+            {
+              "observation_id": "obs_20c5832e319551c377ca7a32",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-10",
+                "end": "2010-09-10",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.127099,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_40110a4b506b1981"
+            },
+            {
+              "observation_id": "obs_ad580ef44d6cfbf72b0991df",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-11",
+                "end": "2010-09-11",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 7.105954,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_e977973458b9361a"
+            },
+            {
+              "observation_id": "obs_9e8a6c939db62d6f09ffd164",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-12",
+                "end": "2010-09-12",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.401275,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_46fedc999a83fe9b"
+            },
+            {
+              "observation_id": "obs_a0850b1a7de0582064a5564d",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-13",
+                "end": "2010-09-13",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.059909,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_aac8cc9a50b305de"
+            },
+            {
+              "observation_id": "obs_b10e0373b09fdcb1165a0786",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-14",
+                "end": "2010-09-14",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.655646,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_0a31b51354db9f46"
+            },
+            {
+              "observation_id": "obs_81f402e94ce12df46b4dfcfa",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-15",
+                "end": "2010-09-15",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.840087,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_95d8639aa2df869c"
+            },
+            {
+              "observation_id": "obs_75bb35236c83c95de7133132",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-16",
+                "end": "2010-09-16",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 9.581491,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_5565bd289dcb194e"
+            },
+            {
+              "observation_id": "obs_b56874cab70ebc956de0ae0b",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-17",
+                "end": "2010-09-17",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 9.146555,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_b7c82de6abaf5927"
+            },
+            {
+              "observation_id": "obs_90cc8f40a68efee493a36747",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-18",
+                "end": "2010-09-18",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.599826,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_4ac1edc836bffd02"
+            },
+            {
+              "observation_id": "obs_94f8f1b5f4dfc444845462f1",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-19",
+                "end": "2010-09-19",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.543934,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_56261ff2702d62c1"
+            },
+            {
+              "observation_id": "obs_3d3043a1abdb421ad14ed844",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-20",
+                "end": "2010-09-20",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 14.180825,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_4fd613600a328ab0"
+            },
+            {
+              "observation_id": "obs_39a57c08ad39f9c7eb85ca50",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-21",
+                "end": "2010-09-21",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.248145,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_20c31197295332e9"
+            },
+            {
+              "observation_id": "obs_80ff384453789cede22c7e60",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-22",
+                "end": "2010-09-22",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.303908,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_5d62c26b9f3605d2"
+            },
+            {
+              "observation_id": "obs_2b02ac8055755777aa7a6b98",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-23",
+                "end": "2010-09-23",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.06984,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_2236d6a8e390659b"
+            },
+            {
+              "observation_id": "obs_eab5c3ca4b52de5c51524885",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-24",
+                "end": "2010-09-24",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.431397,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_c9cbbb4e61e0dcd4"
+            },
+            {
+              "observation_id": "obs_59862b839053e321c5af0cb0",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-25",
+                "end": "2010-09-25",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 8.602017,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_5db237e2e6f8d9f2"
+            },
+            {
+              "observation_id": "obs_07ceb6d1c10694d8f247c4e9",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-26",
+                "end": "2010-09-26",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 13.6278,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_98545459461deff4"
+            },
+            {
+              "observation_id": "obs_4ce9de0d3c97f468f99df09b",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-27",
+                "end": "2010-09-27",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 5.100118,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_b3c9819d1e8459aa"
+            },
+            {
+              "observation_id": "obs_53148dadc5f42ac17c102ef1",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-28",
+                "end": "2010-09-28",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 27.820338,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_67e1e719a98504fd"
+            },
+            {
+              "observation_id": "obs_46ffb357c66429dd837f7cd0",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-29",
+                "end": "2010-09-29",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 21.738618,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_6fdc8896d2a2dea3"
+            },
+            {
+              "observation_id": "obs_71c8110eb7608d4d6e27c1bb",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-09-30",
+                "end": "2010-09-30",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 16.141366,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_44d9335254b3f2d7"
+            },
+            {
+              "observation_id": "obs_468035c52d81fae0c7aad9bd",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-01",
+                "end": "2010-10-01",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.726213,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_f6c7409707cb67ae"
+            },
+            {
+              "observation_id": "obs_1706b74fdaf4065f9e3ba205",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-02",
+                "end": "2010-10-02",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 4.684395,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_8c4f70cfa4fcd536"
+            },
+            {
+              "observation_id": "obs_7807244f2a5822fbcdc3db78",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-03",
+                "end": "2010-10-03",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 4.342068,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_13857811a858705e"
+            },
+            {
+              "observation_id": "obs_d0e0ed9e067985ceeafd753b",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-04",
+                "end": "2010-10-04",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.288706,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_d6fc56dc2cc7e8b9"
+            },
+            {
+              "observation_id": "obs_e16899a054ce046284761635",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-05",
+                "end": "2010-10-05",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 16.671718,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_4c771245774b8366"
+            },
+            {
+              "observation_id": "obs_c908f1a292636d586cd26729",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-06",
+                "end": "2010-10-06",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 22.773199,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_26b7dc807ece4434"
+            },
+            {
+              "observation_id": "obs_02d416c72c0e485e8d1484dc",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-07",
+                "end": "2010-10-07",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 12.279141,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_a237598d468eb132"
+            },
+            {
+              "observation_id": "obs_052836c0cc95bb40b22a6723",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-08",
+                "end": "2010-10-08",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 14.990315,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_bdff4b5c56431561"
+            },
+            {
+              "observation_id": "obs_64bb7cf7c1288cc6d35ad6e1",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-09",
+                "end": "2010-10-09",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.285415,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_77d6dd1a9e45b8dc"
+            },
+            {
+              "observation_id": "obs_93d82d6060866cf9c08eb8a3",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-10",
+                "end": "2010-10-10",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.309614,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_99d145199a7fcc96"
+            },
+            {
+              "observation_id": "obs_0aeac3656c5c62f389b18d34",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-11",
+                "end": "2010-10-11",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 31.691662,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_eb4b2d7e6d37d91f"
+            },
+            {
+              "observation_id": "obs_2d807ee1d142227dbd547df3",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-12",
+                "end": "2010-10-12",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 30.736333,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_e2dac9f5abaed9ed"
+            },
+            {
+              "observation_id": "obs_1cdb3b71096db72f7c90f959",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-13",
+                "end": "2010-10-13",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.592332,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_88e42c65e7766a98"
+            },
+            {
+              "observation_id": "obs_ca8b7758ee9123265b71df83",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-14",
+                "end": "2010-10-14",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.666198,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_0ffa9eeed69dc6c3"
+            },
+            {
+              "observation_id": "obs_a82cd5488807b0d61f6b469a",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-15",
+                "end": "2010-10-15",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.90976,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_b46acc3671090659"
+            },
+            {
+              "observation_id": "obs_c6277e238cfce6c32e7162f9",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-16",
+                "end": "2010-10-16",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.881828,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_ce7f4c48a28c5637"
+            },
+            {
+              "observation_id": "obs_777ed5377a0bb568dcb4ac26",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-17",
+                "end": "2010-10-17",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.451466,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_7059f7e4e71f1014"
+            },
+            {
+              "observation_id": "obs_3983abc71777750839da2f9f",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-18",
+                "end": "2010-10-18",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 5.412704,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_6849de6d699917f6"
+            },
+            {
+              "observation_id": "obs_959dc2406d741db13dcb8863",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-19",
+                "end": "2010-10-19",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.918175,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_ac2e8ffeb8d3bb08"
+            },
+            {
+              "observation_id": "obs_6f08452a28bf8760bdda6d45",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-20",
+                "end": "2010-10-20",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.133893,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_d320ddb0b96c0b01"
+            },
+            {
+              "observation_id": "obs_09d0ad873974719bd6310b36",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-21",
+                "end": "2010-10-21",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 8.989936,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_9f0f136a78991b98"
+            },
+            {
+              "observation_id": "obs_b259b6def9dcc80766003667",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-22",
+                "end": "2010-10-22",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.513124,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_eb0ee6226845ed8c"
+            },
+            {
+              "observation_id": "obs_7e885f059f58e93269106066",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-23",
+                "end": "2010-10-23",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 4.975136,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_dd61f82d48c42671"
+            },
+            {
+              "observation_id": "obs_00485554e49a1c169024d010",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-24",
+                "end": "2010-10-24",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.448763,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_f291c6c87bd324ed"
+            },
+            {
+              "observation_id": "obs_f9119df08e76de838ecf043f",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-25",
+                "end": "2010-10-25",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.239309,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_2c6fb0d5f3095c87"
+            },
+            {
+              "observation_id": "obs_fe132fc781626c621a24406a",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-26",
+                "end": "2010-10-26",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.21281,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_82e1718168ff0aa5"
+            },
+            {
+              "observation_id": "obs_86853eaa8f590cdfcb6369d6",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-27",
+                "end": "2010-10-27",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.957793,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_4c2080319e3a521e"
+            },
+            {
+              "observation_id": "obs_007cc1815e251a5e6057da4d",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-28",
+                "end": "2010-10-28",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.40224,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_055c66b2ee31a90f"
+            },
+            {
+              "observation_id": "obs_ad5aa1e670f836505626ce15",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-29",
+                "end": "2010-10-29",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.187869,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_141bb4b886fb1c2f"
+            },
+            {
+              "observation_id": "obs_7ecaa7e47c575d0604e141f2",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-30",
+                "end": "2010-10-30",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 10.652564,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_ec920bbef517aa90"
+            },
+            {
+              "observation_id": "obs_2adbc551002803a22848cccb",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-10-31",
+                "end": "2010-10-31",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 26.246941,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_61c22a6120e88572"
+            },
+            {
+              "observation_id": "obs_9da2147bfd8002ca4aea8bb1",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-01",
+                "end": "2010-11-01",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 12.678658,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_a7449f9d2e6d13e3"
+            },
+            {
+              "observation_id": "obs_a81dce7b2d80e97c1713bf9f",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-02",
+                "end": "2010-11-02",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 15.309277,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_c91b30b236674665"
+            },
+            {
+              "observation_id": "obs_8eedfbe6be1dc304ad927b0c",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-03",
+                "end": "2010-11-03",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 11.381029,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_6c812e96a2b20980"
+            },
+            {
+              "observation_id": "obs_28a031e86308378b545f7b58",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-04",
+                "end": "2010-11-04",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 22.07341,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_0d82c254d3e69e0d"
+            },
+            {
+              "observation_id": "obs_8fff4d0e1a635d70f2f7c9ab",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-05",
+                "end": "2010-11-05",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 9.217958,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_f64a992eeff8d8e9"
+            },
+            {
+              "observation_id": "obs_a52d4563679a2b96ace6ffd7",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-06",
+                "end": "2010-11-06",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.970539,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_4a1f9406da879126"
+            },
+            {
+              "observation_id": "obs_a1d12e16444edb1a16158edc",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-07",
+                "end": "2010-11-07",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.113109,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_215fada7fd49af39"
+            },
+            {
+              "observation_id": "obs_d0832c2679f39ea143785f4a",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-08",
+                "end": "2010-11-08",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.394977,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_9263e527eafb03c3"
+            },
+            {
+              "observation_id": "obs_4f92934ce7da52e7db8ac672",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-09",
+                "end": "2010-11-09",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.602062,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_a59fbe668695fb31"
+            },
+            {
+              "observation_id": "obs_b38de7f29e7b43b957036718",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-10",
+                "end": "2010-11-10",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 11.208748,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_acc2ba6ce8b15dbf"
+            },
+            {
+              "observation_id": "obs_d19c04c0125cc8a50a9e165a",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-11",
+                "end": "2010-11-11",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 4.689154,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_81e45d7bfa5b566c"
+            },
+            {
+              "observation_id": "obs_6e554d33915178756d6e3031",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-12",
+                "end": "2010-11-12",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 12.537866,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_8661df64e28d8027"
+            },
+            {
+              "observation_id": "obs_419382a09669e813dd239798",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-13",
+                "end": "2010-11-13",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 24.570105,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_23fc96554f2ebcac"
+            },
+            {
+              "observation_id": "obs_c62d82f513aa0d11fae79831",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-14",
+                "end": "2010-11-14",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 4.60223,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_77a71afd6a744246"
+            },
+            {
+              "observation_id": "obs_3f25b8aa97bd153cb354d077",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-15",
+                "end": "2010-11-15",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.11845,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_196512aa7d38c108"
+            },
+            {
+              "observation_id": "obs_bcb6339ad91ef2662900eeaf",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-16",
+                "end": "2010-11-16",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.856626,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_b1534aebd79bc905"
+            },
+            {
+              "observation_id": "obs_d82ad227b0dfd29eb543f27b",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-17",
+                "end": "2010-11-17",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.035422,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_26c7c8d0cf411f5d"
+            },
+            {
+              "observation_id": "obs_fb7f6909fc411b5e75d2d339",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-18",
+                "end": "2010-11-18",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.178235,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_a2d5cb550bd20478"
+            },
+            {
+              "observation_id": "obs_968e66c323be10177c7728bb",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-19",
+                "end": "2010-11-19",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.76834,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_97781045668c7c2a"
+            },
+            {
+              "observation_id": "obs_e8e144477445ceb30f61f7fb",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-20",
+                "end": "2010-11-20",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.664729,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_32f43b0354d627be"
+            },
+            {
+              "observation_id": "obs_01640baf152305734bc3d9a2",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-21",
+                "end": "2010-11-21",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 10.22028,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_0bd4bf7d438cb710"
+            },
+            {
+              "observation_id": "obs_917cd20ed6b6c7d0c4fe5394",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-22",
+                "end": "2010-11-22",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 7.94344,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_a8f688516a982527"
+            },
+            {
+              "observation_id": "obs_108a60792cbac27692909106",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-23",
+                "end": "2010-11-23",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.104098,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_0da95a080932af33"
+            },
+            {
+              "observation_id": "obs_ac3d0a7db745387b4a14b604",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-24",
+                "end": "2010-11-24",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.351435,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_782eec1b748274c4"
+            },
+            {
+              "observation_id": "obs_b6b57c5f6f872b9a771016df",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-25",
+                "end": "2010-11-25",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.641609,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_0f8d4a5a9db12422"
+            },
+            {
+              "observation_id": "obs_7e957decf9dcad3b73e0bf53",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-26",
+                "end": "2010-11-26",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 4.700756,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_60fbde26d4358cbd"
+            },
+            {
+              "observation_id": "obs_1d20537eff13cd176618776f",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-27",
+                "end": "2010-11-27",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.197773,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_13a243584c3b990c"
+            },
+            {
+              "observation_id": "obs_cfe84796fb4149a8b458336f",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-28",
+                "end": "2010-11-28",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 5.036155,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_27b75566fd451392"
+            },
+            {
+              "observation_id": "obs_2e2620805382c08a46312afc",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-29",
+                "end": "2010-11-29",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 9.310117,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_b995d6a3f37aa4d4"
+            },
+            {
+              "observation_id": "obs_453513423dfd97800c53e5e9",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-11-30",
+                "end": "2010-11-30",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.706303,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_5ce1f0bec9d2928e"
+            },
+            {
+              "observation_id": "obs_7364d9ed347fb7b4963acf05",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-01",
+                "end": "2010-12-01",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.454242,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_23f36df9ed9edb1c"
+            },
+            {
+              "observation_id": "obs_531de4b0f5a230b0d591485b",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-02",
+                "end": "2010-12-02",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.975627,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_b8726e48b73f0dbd"
+            },
+            {
+              "observation_id": "obs_9761b5b793ba7be3e20eca3f",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-03",
+                "end": "2010-12-03",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.101904,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_253511110ae71e23"
+            },
+            {
+              "observation_id": "obs_fac4245351dd727c922b407a",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-04",
+                "end": "2010-12-04",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 13.450633,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_541abea030aecac5"
+            },
+            {
+              "observation_id": "obs_36883fd85bb465a2e50395dd",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-05",
+                "end": "2010-12-05",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.044269,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_f8e01df6fd0b8352"
+            },
+            {
+              "observation_id": "obs_f957bef70550d7d3dad12147",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-08",
+                "end": "2010-12-08",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.005074,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_aa3cba464826dbc5"
+            },
+            {
+              "observation_id": "obs_ef5967941d6e8f546001cdba",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-09",
+                "end": "2010-12-09",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.860509,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_d25f4d6fe8bd250e"
+            },
+            {
+              "observation_id": "obs_3742215be73274a889df0e53",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-10",
+                "end": "2010-12-10",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.005657,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_bd03d3290b757e11"
+            },
+            {
+              "observation_id": "obs_4abef422e7e2e4a7bf7af881",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-15",
+                "end": "2010-12-15",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.009084,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_7a06d8964658b427"
+            },
+            {
+              "observation_id": "obs_76e13c58a9b4e3a8b1525b66",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-16",
+                "end": "2010-12-16",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.510696,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_f8959996fe24306c"
+            },
+            {
+              "observation_id": "obs_24fbcf46b28354258de5fdf4",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-17",
+                "end": "2010-12-17",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 7.602905,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_18dd6174e32d0c5f"
+            },
+            {
+              "observation_id": "obs_ec1cd7f51abb29a04f0007a3",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-18",
+                "end": "2010-12-18",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.687821,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_9fa82b143c214163"
+            },
+            {
+              "observation_id": "obs_67d103379e5d410841ab4694",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-19",
+                "end": "2010-12-19",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.253217,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_db95666a93692d22"
+            },
+            {
+              "observation_id": "obs_5b4160aaa248ef4f2f852025",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-20",
+                "end": "2010-12-20",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.107716,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_3d10a5cf67e8b570"
+            },
+            {
+              "observation_id": "obs_0b38d9026436b5722e63c805",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-21",
+                "end": "2010-12-21",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.006201,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_1295111a9aab5ba2"
+            },
+            {
+              "observation_id": "obs_afe5d15cd94cddf014cef436",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-22",
+                "end": "2010-12-22",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 3.472103,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_c8823adf985f049b"
+            },
+            {
+              "observation_id": "obs_7f304c46696f4a9f457a2de6",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-23",
+                "end": "2010-12-23",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 2.641757,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_67c4b9c5bcdb2eae"
+            },
+            {
+              "observation_id": "obs_3515929069286287736ad422",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-24",
+                "end": "2010-12-24",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 5.443583,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_d283390fb87d11d9"
+            },
+            {
+              "observation_id": "obs_dcb3604e8e6d3954aeec59ea",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-25",
+                "end": "2010-12-25",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 12.023578,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_4723d971a9a139bf"
+            },
+            {
+              "observation_id": "obs_cb2573e32a31c3199fafa1dc",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-26",
+                "end": "2010-12-26",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 6.335032,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_7defa99f13ddf30a"
+            },
+            {
+              "observation_id": "obs_6d1cd33f11e9cc917bacd155",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-27",
+                "end": "2010-12-27",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 9.502942,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_90311f4683a25fe3"
+            },
+            {
+              "observation_id": "obs_d08695871cff1330f5d64b20",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-28",
+                "end": "2010-12-28",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 4.187911,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_aad6bcb1b38ee4c2"
+            },
+            {
+              "observation_id": "obs_69027dcac3e6a298d5c48cb1",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-29",
+                "end": "2010-12-29",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.93721,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_9a86fa7bf50ccb21"
+            },
+            {
+              "observation_id": "obs_5fb1d2903dc763c37541c1dd",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-30",
+                "end": "2010-12-30",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.628046,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_e990b71f0c708a31"
+            },
+            {
+              "observation_id": "obs_378b91e1cf635183bb599359",
+              "reference_period": {
+                "type": "day",
+                "start": "2010-12-31",
+                "end": "2010-12-31",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 1.879046,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_0d8c59ac125d55ff"
+            },
+            {
+              "observation_id": "obs_055466d42aac0e7d218ec708",
+              "reference_period": {
+                "type": "day",
+                "start": "2011-05-05",
+                "end": "2011-05-05",
+                "calendar": "gregorian-day",
+                "water_year": 2010
+              },
+              "value": 0.387506,
+              "unit": "mm",
+              "uncertainty_class": "estimated",
+              "method": "ingest district areal-average (IMD GRID MODEL)",
+              "coverage": null,
+              "provenance_id": "prov_91fc46803c14f057"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "regional_context": {
+    "note": "REGIONAL CONTEXT — NOT a fact about this district. Reservoir storage is measured at point reservoirs; the reservoir→district crosswalk is deferred (DR-0003), so the observatory cannot yet attribute this storage to any single district. The figures below describe Maharashtra’s monitored surface-water set at the STATE scale.",
+    "scope": "state:Maharashtra",
+    "attributed_to_district": false,
+    "why_not_district_attributed": "The CWC resource carries no reservoir coordinate and no district; assigning a reservoir to a district would itself be a value-reallocating crosswalk (measured → estimated, M7) performed on undeclared geometry — a silent spatial lie (INV-6). It is refused until the reservoir→district crosswalk is sourced (GIS; DR-0003).",
+    "integration": {
+      "integration_version_id": "ix1-3bcaf6179a93",
+      "content_fingerprint": "3bcaf6179a93edff3673f52db7f3b2d80b0b6fc339fb3b1ff0cfd6a6488074cd",
+      "methodology_version": "wsa-integration-v0.1.0-availability-wy2010",
+      "question": "In water year 2010, did the monsoon’s rainfall translate into reservoir-storage recovery across Maharashtra’s monitored reservoirs — and how did that stored water deplete through the dry season?",
+      "finding": "Across water year 2010 (monitored Maharashtra set): the monsoon window (Jun–Dec) delivered ~1001 mm of area-mean rain while monitored storage changed by +1.603 BCM; the dry window (Jan–May) added ~2 mm and storage changed by -1.279 BCM. Storage peaked in 2010-11, rainfall in 2010-09 — a lag invisible in either dataset alone. Full derivation & provenance: integration ix1-3bcaf6179a93.",
+      "source_register_ids": [
+        "WSA-S-04",
+        "WSA-S-05",
+        "WSA-S-10"
+      ]
+    },
+    "monitored_reservoirs": [
+      {
+        "place_id": "in-cwc-isapur",
+        "name": "Isapur",
+        "basin": "Godavari Basin",
+        "state": "Maharashtra",
+        "uncertainty_class": "measured",
+        "unit": "BCM"
+      },
+      {
+        "place_id": "in-cwc-jayakwadi-nath-sagar",
+        "name": "Jayakwadi (Nath Sagar)",
+        "basin": "Godavari Basin",
+        "state": "Maharashtra",
+        "uncertainty_class": "measured",
+        "unit": "BCM"
+      },
+      {
+        "place_id": "in-cwc-ujjani-bhima",
+        "name": "Ujjani (Bhima)",
+        "basin": "Krishna Basin",
+        "state": "Maharashtra",
+        "uncertainty_class": "measured",
+        "unit": "BCM"
+      }
+    ],
+    "known_gaps": {
+      "spatialFrameIsRegional": "The comparison is co-located within Maharashtra at the STATE scale, not a reservoir-to-district hydrological attribution. That spatial join is deferred to GIS (DR-0003, reservoirToDistrictDeferred); performing it would itself fire M7 (measured → estimated). A basin-level pairing (Godavari/Krishna) would need a sourced district→basin crosswalk, which does not exist yet.",
+      "rainfallVaryingCoverage": "The regional rainfall mean is over the districts that reported a monthly accumulation, which varies by month (coverage gaps); a low monthly figure can reflect low coverage, not low rain. Coverage is carried on every cell; no month is imputed.",
+      "reservoirFlatlineArtifact": "At least one reservoir (Ujjani / Bhima) reports a constant value every day of the year (its FRL capacity) — almost certainly a source artifact. It is flagged (reservoirs_suspect_flatlined), inflates the storage TOTAL by a constant, and contributes 0 to the month-over-month DELTA (which is why the delta is the more robust signal).",
+      "monitoredSetNotUniverse": "Three monitored reservoirs are not all of Maharashtra's surface storage; the total is of the monitored set only (the CWC monitored set also grows across editions — DR-0003).",
+      "publicationBlocked": "Both source Dataset Versions are publication-blocked (INV-8: DR-0003 unsigned; per-resource GODL label unconfirmed). The integration inherits the block — it builds and reconciles only.",
+      "derivedNotAtomic": "Integrated cells are DERIVED composed figures (regional aggregates of two Indicators), not new atomic Observations, and coin no new global Indicator. Publishing them as first-class would require regional Indicators defined at the centre first (data-model.md DM4) and the Studio change proposed in decisions/0004."
+    }
+  },
+  "inputs": [
+    {
+      "role": "rainfall",
+      "kind": "dataset-version",
+      "name": "district-rainfall",
+      "version_id": "v1-f64b25f21278",
+      "content_fingerprint": "f64b25f21278d3c4a316f79ae9611954ba6825bbc5f73fe291f900fc87a0ca8f",
+      "vintage_retrieved_at": "2026-07-04T18:07:45.952Z",
+      "source_register_ids": [
+        "WSA-S-04"
+      ],
+      "is_publishable": false,
+      "district_resolved": true
+    },
+    {
+      "role": "reservoir",
+      "kind": "dataset-version",
+      "name": "reservoir-storage",
+      "version_id": "v1-c67135dcdeaf",
+      "content_fingerprint": "c67135dcdeaf73df2d840f2a1e22f953d098744add4c2629eb6be3242d38891e",
+      "vintage_retrieved_at": "2026-07-05T02:34:36.157Z",
+      "source_register_ids": [
+        "WSA-S-10"
+      ],
+      "is_publishable": false,
+      "district_resolved": false
+    },
+    {
+      "role": "integration",
+      "kind": "integration-version",
+      "name": "rainfall-x-reservoir-availability",
+      "version_id": "ix1-3bcaf6179a93",
+      "content_fingerprint": "3bcaf6179a93edff3673f52db7f3b2d80b0b6fc339fb3b1ff0cfd6a6488074cd",
+      "vintage_retrieved_at": null,
+      "source_register_ids": [
+        "WSA-S-04",
+        "WSA-S-05",
+        "WSA-S-10"
+      ],
+      "is_publishable": false,
+      "district_resolved": false
+    }
+  ],
+  "sources": [
+    {
+      "register_id": "WSA-S-04",
+      "role": "source-of-truth",
+      "scope": "district",
+      "origin": "India Meteorological Department (IMD) — district-wise daily rainfall from the IMD GRID MODEL (0.25° gridded product areally-averaged to districts; Pai et al., 2014)",
+      "access_route_register_id": "WSA-S-22"
+    },
+    {
+      "register_id": "WSA-S-05",
+      "role": "source-of-truth",
+      "scope": "district",
+      "origin": "India Meteorological Department (IMD) — district-wise daily rainfall from the IMD GRID MODEL (0.25° gridded product areally-averaged to districts; Pai et al., 2014)",
+      "access_route_register_id": "WSA-S-22"
+    },
+    {
+      "register_id": "WSA-S-22",
+      "role": "access-route",
+      "scope": "district",
+      "origin": "data.gov.in Open Government Data Platform (GODL-India) — an access route, never the provenance terminus."
+    },
+    {
+      "register_id": "WSA-S-10",
+      "role": "source-of-truth",
+      "scope": "regional",
+      "origin": "WSA-S-10 — Central Water Commission (CWC) — Reservoir Level & Storage Bulletin / Reservoir Storage Monitoring System (RSMS). Live storage is gauged at each monitored reservoir and reported by the project authority to CWC.",
+      "access_route_register_id": "WSA-S-22"
+    },
+    {
+      "register_id": "WSA-S-22",
+      "role": "access-route",
+      "scope": "regional",
+      "origin": "data.gov.in Open Government Data Platform (GODL-India) — an access route, never the provenance terminus."
+    }
+  ],
+  "methodology_references": [
+    {
+      "version": "wsa-methodology-v0.1.0-slice1",
+      "document": "docs/methodology.md",
+      "applies_to": "district rainfall (estimated — grid→district areal average, M7)"
+    },
+    {
+      "version": "wsa-methodology-v0.1.0-slice2",
+      "document": "docs/migration-b01-to-b02.md",
+      "applies_to": "reservoir live storage (measured — regional context only)"
+    },
+    {
+      "version": "wsa-integration-v0.1.0-availability-wy2010",
+      "document": "docs/integration-strategy.md",
+      "applies_to": "regional availability integration (rainfall × reservoir, state scale)"
+    }
+  ],
+  "provenance_note": "Every figure traces to its Source in one action: an observation’s provenance_id + its series.provenance.citation_text name the primary agency (IMD/CWC) at its vintage; the observation_id + dataset_version_id resolve inside that Dataset Version’s observation.parquet / provenance.parquet back to the byte-exact raw snapshot. Provenance terminates at the primary agency, never at the data.gov.in access route (WSA-S-22).",
+  "known_gaps": {
+    "boundarySpineUndeclared": "District GEOMETRY is deferred. The analytical spine (district boundary source of truth) is NOT declared — a GIS + Director one-way door (Charter §10; Source Register §11E \"No source here declares the spine\"; IA OWD-4). Districts here carry real IMD identity (name + level) but NO polygon; Survey of India (WSA-S-03) is the authoritative geometry candidate.",
+    "identityCrosswalkGap": "Districts are identified by the IMD GRID MODEL name string, not by LGD/Census codes. The IMD-name ↔ LGD ↔ Census code crosswalk (Source Register §11E) is a GIS deliverable, not done. Canonical place_ids here are provisional.",
+    "publicationBlocked": "DR-0003 is Proposed, not signed; the per-resource GODL license label is unconfirmed (portal 403). Publication of any derived figure is BLOCKED (INV-8). This pipeline builds & reconciles only — it does not publish.",
+    "coverageSparse": "The source has real gaps (many days report avg_rainfall = \"NA\") and duplicate rows per (district,date). Gaps are shown as gaps, never interpolated (N4); duplicates are collapsed with a stated rule and any value conflict is flagged, never silently averaged (roles.md).",
+    "annualTotalDeferred": "No single water-year TOTAL is emitted: coverage is too sparse to sum honestly into an annual figure. Daily and monthly (coverage-flagged) grains are emitted; the annual water-year total is deferred until coverage supports it.",
+    "reservoirNotDistrictAttributed": "Reservoir storage is present only at the STATE scale (regional_context), never attributed to Nashik district — the reservoir→district crosswalk is deferred (DR-0003, INV-6).",
+    "dimensionsAbsent": "Only the Availability dimension is populated. Access, quality, reliability, and resilience-governance are not yet ingested and are stated as absent (Charter DP9).",
+    "snapshotProvisional": "The snapshot schema is PROVISIONAL: its exact reader-facing fields will be constrained by the Design Brief (Phase 4), which does not yet exist. Structure, not the facts, may change."
+  }
+}

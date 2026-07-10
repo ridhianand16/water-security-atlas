@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "observatory": "water-security-atlas",
+    "title": "Water Security Atlas — Observatory API",
+    "source_artifact": "district-availability snapshot set (B04 District Snapshots)",
+    "source_artifact_id": "snap1-094619ca795e",
+    "source_content_fingerprint": "094619ca795e35325fa45db3734a248e6d2c962e122cf082b61121ac18669fe2",
+    "vintage": "2026-07-10T10:35:24.907Z",
+    "publication": {
+      "is_publishable": false,
+      "block_reason": "Inherited from the input Dataset Versions (INV-8): DR-0003 unsigned; per-resource GODL labels unconfirmed. These snapshots build & reconcile only — they do not publish.",
+      "note": "PROVISIONAL — produced ahead of the Design Brief (Phase 4). The reader-facing field shape is subject to that Brief; the facts and their provenance are not."
+    },
+    "dataset_versions": [
+      {
+        "role": "rainfall",
+        "name": "district-rainfall",
+        "version_id": "v1-f64b25f21278",
+        "content_fingerprint": "f64b25f21278d3c4a316f79ae9611954ba6825bbc5f73fe291f900fc87a0ca8f"
+      },
+      {
+        "role": "reservoir",
+        "name": "reservoir-storage",
+        "version_id": "v1-c67135dcdeaf",
+        "content_fingerprint": "c67135dcdeaf73df2d840f2a1e22f953d098744add4c2629eb6be3242d38891e"
+      },
+      {
+        "role": "integration",
+        "name": "rainfall-x-reservoir-availability",
+        "version_id": "ix1-3bcaf6179a93",
+        "content_fingerprint": "3bcaf6179a93edff3673f52db7f3b2d80b0b6fc339fb3b1ff0cfd6a6488074cd"
+      }
+    ],
+    "version_stamps": {
+      "canon_version": "2026-07-04",
+      "data_model_version": "data-model.md@proposed-2026-07-04",
+      "stack_version": "technology.md@proposed-2026-07-04 (node25 + @duckdb/node-api 1.5.4)",
+      "builder_methodology_version": "wsa-snapshot-v0.1.0-availability-wy2010",
+      "snapshot_schema": "wsa-district-snapshot/v1 (PROVISIONAL — pre Design Brief)"
+    }
+  },
+  "generated": "prebuilt static index (technology.md §6)",
+  "doc_count": 11,
+  "docs": [
+    {
+      "id": "in-mh-nagpur",
+      "type": "district",
+      "title": "Nagpur",
+      "text": "nagpur maharashtra district water availability rainfall is nagpur district’s water secure — is there enough, is it safe, does it reach people reliably — and how would we know? (charter anchor, scoped to this district.)",
+      "link": "/v1/districts/in-mh-nagpur"
+    },
+    {
+      "id": "in-mh-nashik",
+      "type": "district",
+      "title": "Nashik",
+      "text": "nashik maharashtra district water availability rainfall is nashik district’s water secure — is there enough, is it safe, does it reach people reliably — and how would we know? (charter anchor, scoped to this district.)",
+      "link": "/v1/districts/in-mh-nashik"
+    },
+    {
+      "id": "in-mh-pune",
+      "type": "district",
+      "title": "Pune",
+      "text": "pune maharashtra district water availability rainfall is pune district’s water secure — is there enough, is it safe, does it reach people reliably — and how would we know? (charter anchor, scoped to this district.)",
+      "link": "/v1/districts/in-mh-pune"
+    },
+    {
+      "id": "rainfall-depth",
+      "type": "indicator",
+      "title": "Rainfall depth",
+      "text": "rainfall depth total liquid-equivalent precipitation depth accumulated over a reference period for a place. mm measured at a gauge/grid cell; estimated when spatially reallocated onto an administrative unit via a value-reallocating crosswalk (data-model.md m7).",
+      "link": "/v1/districts/in-mh-nagpur/rainfall"
+    },
+    {
+      "id": "v1-f64b25f21278",
+      "type": "dataset",
+      "title": "district-rainfall",
+      "text": "district-rainfall v1-f64b25f21278 rainfall dataset version",
+      "link": "/v1/datasets"
+    },
+    {
+      "id": "v1-c67135dcdeaf",
+      "type": "dataset",
+      "title": "reservoir-storage",
+      "text": "reservoir-storage v1-c67135dcdeaf reservoir dataset version",
+      "link": "/v1/datasets"
+    },
+    {
+      "id": "ix1-3bcaf6179a93",
+      "type": "dataset",
+      "title": "rainfall-x-reservoir-availability",
+      "text": "rainfall-x-reservoir-availability ix1-3bcaf6179a93 integration dataset version",
+      "link": "/v1/datasets"
+    },
+    {
+      "id": "WSA-S-04",
+      "type": "source",
+      "title": "India Meteorological Department (IMD) — district-wise daily rainfall from the IMD GRID MODEL (0.25° gridded product areally-averaged to districts; Pai et al., 2014)",
+      "text": "wsa-s-04 india meteorological department (imd) — district-wise daily rainfall from the imd grid model (0.25° gridded product areally-averaged to districts; pai et al., 2014) source-of-truth",
+      "link": "/v1/sources"
+    },
+    {
+      "id": "WSA-S-05",
+      "type": "source",
+      "title": "India Meteorological Department (IMD) — district-wise daily rainfall from the IMD GRID MODEL (0.25° gridded product areally-averaged to districts; Pai et al., 2014)",
+      "text": "wsa-s-05 india meteorological department (imd) — district-wise daily rainfall from the imd grid model (0.25° gridded product areally-averaged to districts; pai et al., 2014) source-of-truth",
+      "link": "/v1/sources"
+    },
+    {
+      "id": "WSA-S-10",
+      "type": "source",
+      "title": "WSA-S-10 — Central Water Commission (CWC) — Reservoir Level & Storage Bulletin / Reservoir Storage Monitoring System (RSMS). Live storage is gauged at each monitored reservoir and reported by the project authority to CWC.",
+      "text": "wsa-s-10 wsa-s-10 — central water commission (cwc) — reservoir level & storage bulletin / reservoir storage monitoring system (rsms). live storage is gauged at each monitored reservoir and reported by the project authority to cwc. source-of-truth",
+      "link": "/v1/sources"
+    },
+    {
+      "id": "WSA-S-22",
+      "type": "source",
+      "title": "data.gov.in Open Government Data Platform (GODL-India) — an access route, never the provenance terminus.",
+      "text": "wsa-s-22 data.gov.in open government data platform (godl-india) — an access route, never the provenance terminus. access-route",
+      "link": "/v1/sources"
+    }
+  ]
+}
